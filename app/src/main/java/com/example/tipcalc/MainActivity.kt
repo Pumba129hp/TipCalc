@@ -37,5 +37,40 @@ class MainActivity : AppCompatActivity() {
         val moneyWithDiscount:TextView = findViewById(R.id.moneyWithDiscount)
         val moneyTotal:TextView = findViewById(R.id.moneyTotal)
 
+        fun calcall() {
+            val sum = sumOfOrder.text.toString().replace(',','.').toDoubleOrNull()
+            val dishes = countOfDishes.text.toString().toIntOrNull()
+
+            if(sum == null || sum <= 0.0 || dishes == null || dishes == 0){
+                moneyWithDiscount.text = "0"
+                moneyTotal.text = "0"
+                return
+            }
+
+            var discount = 0.0
+
+            if (dishes != null) {
+                if (dishes > 10){
+                    rb3.isChecked = true
+                    discount = 10.0
+                }
+                else if (dishes >= 6){
+                    rb2.isChecked = true
+                    discount = 7.0
+                }
+                else if (dishes >= 3){
+                    rb1.isChecked = true
+                    discount = 5.0
+                }
+                else if (dishes >= 1){
+                    rb0.isChecked = true
+                    discount = 3.0
+                }
+                else {
+                    discountButtons.clearCheck()
+                }
+            }
+        }
+
     }
 }
