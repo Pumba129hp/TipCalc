@@ -70,7 +70,15 @@ class MainActivity : AppCompatActivity() {
                     discountButtons.clearCheck()
                 }
             }
+
+            val tipPer = valueTips.progress.toDouble()
+            val sumWdisc = sum - sum * (discount / 100.0)
+            val finSum = sumWdisc + sumWdisc * (tipPer / 100.0)
+
+            moneyWithDiscount.text = sumWdisc.toString()
+            moneyTotal.text = finSum.toString()
         }
+
 
     }
 }
