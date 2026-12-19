@@ -24,7 +24,6 @@ import com.example.tipcalc.ui.theme.TipCalcTheme
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         val sumOfOrder:EditText = findViewById(R.id.sumOfOrder)
@@ -40,6 +39,12 @@ class MainActivity : AppCompatActivity() {
         val moneyTotal:TextView = findViewById(R.id.moneyTotal)
 
         fun calcall() {
+
+            rb0.isChecked = false
+            rb1.isChecked = false
+            rb2.isChecked = false
+            rb3.isChecked = false
+
             val sum = sumOfOrder.text.toString().replace(',','.').toDoubleOrNull()
             val dishes = countOfDishes.text.toString().toIntOrNull()
 
@@ -67,9 +72,6 @@ class MainActivity : AppCompatActivity() {
                 else if (dishes >= 1){
                     rb0.isChecked = true
                     discount = 3.0
-                }
-                else {
-                    discountButtons.clearCheck()
                 }
             }
 
