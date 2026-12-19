@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Сумма заказа:"/>
+            android:text="Сумма заказа: "/>
 
         <EditText
             android:id="@+id/sumOfOrder"
@@ -34,7 +34,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Количество блюд:"/>
+            android:text="Количество блюд: "/>
 
         <EditText
             android:id="@+id/countOfDishes"
@@ -57,6 +57,24 @@
          android:min="0"
          android:max="25"
          android:layout_marginBottom="20dp"/>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Процент чаевых: "/>
+
+        <TextView
+            android:id="@+id/tipsAmount"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="0"/>
+    </LinearLayout>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:orientation="horizontal"
@@ -168,7 +186,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Сумма заказа со скидкой:"/>
+            android:text="Сумма заказа со скидкой: "/>
 
         <TextView
             android:id="@+id/moneyWithDiscount"
@@ -186,7 +204,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Сумма заказа со скидкой и чаевыми:"/>
+            android:text="Сумма заказа со скидкой и чаевыми: "/>
 
         <TextView
             android:id="@+id/moneyTotal"

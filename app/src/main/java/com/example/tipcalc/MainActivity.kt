@@ -1,5 +1,6 @@
 package com.example.tipcalc
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -22,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.tipcalc.ui.theme.TipCalcTheme
 
 class MainActivity : AppCompatActivity() {
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -35,6 +37,7 @@ class MainActivity : AppCompatActivity() {
         val rb2:RadioButton = findViewById(R.id.rb2)
         val rb3:RadioButton = findViewById(R.id.rb3)
 
+        val tipsAmount:TextView = findViewById(R.id.tipsAmount)
         val moneyWithDiscount:TextView = findViewById(R.id.moneyWithDiscount)
         val moneyTotal:TextView = findViewById(R.id.moneyTotal)
 
@@ -76,11 +79,13 @@ class MainActivity : AppCompatActivity() {
             }
 
             val tipPer = valueTips.progress.toDouble()
+            tipsAmount.text = tipPer.toString()
+
             val sumWdisc = sum - sum * (discount / 100.0)
             val finSum = sumWdisc + sumWdisc * (tipPer / 100.0)
 
             moneyWithDiscount.text = sumWdisc.toString()
-            moneyTotal.text = finSum.toString()
+            moneyTotal.text = "%.2f".format(finSum)
         }
 
         //Слушатель на ползунок чаевых
