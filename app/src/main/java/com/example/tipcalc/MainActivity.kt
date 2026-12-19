@@ -1,6 +1,8 @@
 package com.example.tipcalc
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -79,6 +81,35 @@ class MainActivity : AppCompatActivity() {
             moneyTotal.text = finSum.toString()
         }
 
+        //Слушатель на ползунок чаевых
+        valueTips.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                calcall()
+            }
 
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {} //Начало перетаскивания ползунка
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {} //Конец перестакивания ползунка
+        })
+
+        //Слушатели на текстовые поля
+        sumOfOrder.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                calcall()
+            }
+        })
+
+        countOfDishes.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                calcall()
+            }
+        })
     }
 }
